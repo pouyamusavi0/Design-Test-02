@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Piece } from "./collection";
+import { publicPath } from "./paths";
 
 const paths = {
   menu: "M1 8.5h22M1 15.5h22",
@@ -34,7 +35,7 @@ export function LongArrow() {
 
 export function PiecePhoto({ piece }: { piece: Piece }) {
   return (
-    <Image src={`/images/${piece.id}.webp`} width={piece.width} height={1024}
+    <Image src={publicPath(`/images/${piece.id}.webp`)} width={piece.width} height={1024}
       alt={piece.alt} loading="lazy" data-source="client" data-subject={piece.id}
       className="size-full object-cover" style={{ objectPosition: `50% ${piece.position}` }} />
   );
@@ -49,7 +50,7 @@ const editorial = {
 export function EditorialPhoto({ name }: { name: keyof typeof editorial }) {
   const hero = name === "portrait";
   return (
-    <Image src={`/images/${name}.webp`} alt={editorial[name]} width={1672} height={941}
+    <Image src={publicPath(`/images/${name}.webp`)} alt={editorial[name]} width={1672} height={941}
       data-source="client" data-subject={name} preload={hero}
       aria-hidden={name === "coast" || undefined}
       className={`editorial-image ${name === "atelier" ? "" : "layer"} ${hero ? "hero__bg" : ""}`} />
